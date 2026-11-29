@@ -71,22 +71,26 @@ export function yanitAyristir(metin, cv) {
 export function jsonYanitAyristir(metin, dogrula) {
   if (metin.length > 100_000) throw new Error('Yanıt 100.000 karakteri aşıyor.');
   const bloklar = [...metin.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(([, blok]) => blok);
-  // JSON dizgilerindeki süslü parantezleri atlayarak düz yazı içindeki nesneleri çıkar.
-  let baslangic = -1;
-  let derinlik = 0;
-  let dizgi = false;
-  let kacis = false;
-  for (let i = 0; i < metin.length; i++) {
-    const harf = metin[i];
-    if (derinlik && dizgi) {
-      if (kacis) kacis = false;
-      else if (harf === '\\') kacis = true;
-      else if (harf === '"') dizgi = false;
-    } else if (derinlik && harf === '"') dizgi = true;
-    else if (harf === '{') {
-      if (derinlik++ === 0) baslangic = i;
-    } else if (derinlik && harf === '}' && --derinlik === 0) {
-      bloklar.push(metin.slice(baslangic, i + 1));
+  // Her "{" konumundan dengeli bir aday dene (en fazla 200): düz yazıdaki eşi olmayan bir
+  // parantez sonraki geçerli JSON'u yutmasın. Dizgilerdeki süslü parantezler veri sayılır.
+  let denenen = 0;
+  for (let bas = metin.indexOf('{'); bas >= 0 && denenen < 200; bas = metin.indexOf('{', bas + 1)) {
+    denenen++;
+    let derinlik = 0;
+    let dizgi = false;
+    let kacis = false;
+    for (let i = bas; i < metin.length; i++) {
+      const harf = metin[i];
+      if (dizgi) {
+        if (kacis) kacis = false;
+        else if (harf === '\\') kacis = true;
+        else if (harf === '"') dizgi = false;
+      } else if (harf === '"') dizgi = true;
+      else if (harf === '{') derinlik++;
+      else if (harf === '}' && --derinlik === 0) {
+        bloklar.push(metin.slice(bas, i + 1));
+        break;
+      }
     }
   }
   for (const aday of bloklar) {

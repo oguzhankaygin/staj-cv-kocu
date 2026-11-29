@@ -86,6 +86,15 @@ test('JSON çevresindeki metni ve kod bloğunu kabul eder, kayıtları kırpar',
   }
 });
 
+test('eşi olmayan parantez sonraki geçerli yanıtı engellemez', () => {
+  const json = JSON.stringify(yanit);
+  for (const onsoz of ['Örnek {proje adı gibi düşün.\n', 'Not: {"a" ve devamı\n', '{'.repeat(5)]) {
+    for (const govde of [json, '```json\n' + json + '\n```']) {
+      assert.equal(yanitAyristir(onsoz + govde, 'Bir proje geliştirdim.').sonuc.madde_onerileri.length, 1, onsoz);
+    }
+  }
+});
+
 test('yanlış şemayı, bozuk JSON’u ve aşırı uzun yanıtı reddeder', () => {
   for (const girdi of ['{"genel_degerlendirme":"a"}', '{', 'a'.repeat(100001)]) {
     assert.throws(() => yanitAyristir(girdi, ''));
