@@ -68,35 +68,48 @@ export function yanitAyristir(metin, cv) {
   return jsonYanitAyristir(metin, nesne => dogrula(nesne, cv));
 }
 
+// Her konumdan, dizgileri ve tamamlanmış iç nesneleri atlayınca ulaşılan ilk kapanış.
+function nesneBitisleri(metin) {
+  const bitisler = new Int32Array(metin.length + 1).fill(-1);
+  let tirnak = -1;
+  for (let i = metin.length - 1; i >= 0; i--) {
+    switch (metin[i]) {
+      case '}':
+        bitisler[i] = i;
+        break;
+      case '{':
+        if (bitisler[i + 1] !== -1) bitisler[i] = bitisler[bitisler[i + 1] + 1];
+        break;
+      case '"': {
+        if (tirnak !== -1) bitisler[i] = bitisler[tirnak + 1];
+        let onceki = i - 1;
+        while (metin[onceki] === '\\') onceki--;
+        if ((i - onceki) % 2 === 1) tirnak = i;
+        break;
+      }
+      default:
+        bitisler[i] = bitisler[i + 1];
+    }
+  }
+  return bitisler;
+}
+
 export function jsonYanitAyristir(metin, dogrula) {
   if (metin.length > 100_000) throw new Error('Yanıt 100.000 karakteri aşıyor.');
-  const bloklar = [...metin.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(([, blok]) => blok);
-  // Her "{" konumundan dengeli bir aday dene (en fazla 200): düz yazıdaki eşi olmayan bir
-  // parantez sonraki geçerli JSON'u yutmasın. Dizgilerdeki süslü parantezler veri sayılır.
+  // Her açılışı bağımsız dene. Çevre metindeki eşleşmemiş parantezler
+  // veya tırnaklar sonraki JSON nesnesinin başlangıcını gizlememeli.
+  const bitisler = nesneBitisleri(metin);
   let denenen = 0;
   for (let bas = metin.indexOf('{'); bas >= 0 && denenen < 200; bas = metin.indexOf('{', bas + 1)) {
     denenen++;
-    let derinlik = 0;
-    let dizgi = false;
-    let kacis = false;
-    for (let i = bas; i < metin.length; i++) {
-      const harf = metin[i];
-      if (dizgi) {
-        if (kacis) kacis = false;
-        else if (harf === '\\') kacis = true;
-        else if (harf === '"') dizgi = false;
-      } else if (harf === '"') dizgi = true;
-      else if (harf === '{') derinlik++;
-      else if (harf === '}' && --derinlik === 0) {
-        bloklar.push(metin.slice(bas, i + 1));
-        break;
-      }
-    }
-  }
-  for (const aday of bloklar) {
+    const bitis = bitisler[bas + 1];
+    if (bitis === -1) continue;
+    let ilk = bas + 1;
+    while (ilk < bitis && ' \t\r\n'.includes(metin[ilk])) ilk++;
+    if (ilk !== bitis && metin[ilk] !== '"') continue;
     let nesne;
     try {
-      nesne = JSON.parse(aday);
+      nesne = JSON.parse(metin.slice(bas, bitis + 1));
     } catch {
       continue;
     }

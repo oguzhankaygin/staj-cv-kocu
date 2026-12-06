@@ -108,3 +108,24 @@ fieldset { border: 1px solid var(--edge); margin: .7rem 0 0; min-width: 0; }
 .ekran-okuyucu {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
+
+textarea, input, select { font-size: max(1rem, 16px); }
+.check, .takip-secim { min-height: 24px; }
+.takip-secim { display: grid; place-items: center; min-width: 24px; cursor: pointer; }
+.takip-tablo th[scope="row"] { white-space: normal; min-width: 10rem; max-width: 20rem; }
+#on-yazi input, #on-yazi select {
+  display: block; width: 100%; min-width: 0; min-height: 44px; margin: .35rem 0 .75rem; padding: .5rem;
+  color: var(--text); background: var(--bg); border: 1px solid var(--edge);
+  border-radius: .45rem; font-family: inherit;
+}
+#ilan-takibi input:not([type="checkbox"]), #ilan-takibi select { font-size: max(1rem, 16px); }
+#on-yazi details { margin: 1rem 0; }
+#on-yazi summary { cursor: pointer; color: var(--accent); font-weight: 650; padding-block: .25rem; }
+#on-yazi-yanit-formu { margin-top: .65rem; }
+#on-yazi-inceleme { margin-bottom: .9rem; }
+#on-yazi-inceleme mark { background: var(--panel); color: var(--text); text-decoration: underline; }
+@media print {
+  body.on-yazi-yazdir { background: white; color: black; }
+  body.on-yazi-yazdir > :not(#on-yazi-baski) { display: none !important; }
+  #on-yazi-baski { white-space: pre-wrap; }
+}

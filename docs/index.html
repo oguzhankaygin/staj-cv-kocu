@@ -135,7 +135,57 @@
       <p id="takip-yanit-durum" class="status" role="status"></p>
       <div id="takip-sonuc"></div>
     </section>
+    <section class="card" id="on-yazi" aria-labelledby="on-yazi-baslik" hidden>
+      <h2 id="on-yazi-baslik" tabindex="-1">Ön yazı</h2>
+      <p id="on-yazi-ilan" class="muted"></p>
+      <form id="on-yazi-formu">
+        <div class="grid">
+          <label>Kurum<input name="kurum" type="text" maxlength="160"></label>
+          <label>Pozisyon<input name="pozisyon" type="text" maxlength="160"></label>
+          <label>İlanı nereden duydunuz?<input name="kaynak" type="text" maxlength="300"></label>
+          <label>Staj tarihleri ve uygunluğunuz<input name="uygunluk" type="text" maxlength="300"></label>
+        </div>
+        <label for="on-yazi-neden">Bu kuruma neden başvuruyorsunuz? (1–2 cümle)</label>
+        <textarea id="on-yazi-neden" name="neden" rows="2" maxlength="1200"></textarea>
+        <div class="grid">
+          <label>Dil<select name="dil"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
+          <label>Ton<select name="ton"><option value="resmi">Resmî</option><option value="samimi">Samimi-profesyonel</option></select></label>
+        </div>
+        <div class="actions">
+          <button type="submit">Çevrimdışı taslak oluştur</button>
+          <button type="button" id="on-yazi-claude" class="secondary">Claude’da aç</button>
+        </div>
+      </form>
+      <p id="on-yazi-durum" class="status" role="status"></p>
+      <div id="on-yazi-istem-alani" hidden>
+        <label for="on-yazi-istem">Hazır istem (maskeli)</label>
+        <textarea id="on-yazi-istem" readonly rows="6" spellcheck="false"></textarea>
+        <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude’u yeni sekmede aç</a>
+      </div>
+      <details id="on-yazi-claude-alani">
+        <summary>Claude yanıtını içe aktar</summary>
+        <form id="on-yazi-yanit-formu">
+          <label for="on-yazi-yanit">Claude’un JSON yanıtı</label>
+          <textarea id="on-yazi-yanit" required maxlength="100000" rows="5" spellcheck="false"></textarea>
+          <button type="submit" class="secondary">Yanıtı doğrula ve aktar</button>
+        </form>
+        <p id="on-yazi-kanit-durum" class="status" role="status"></p>
+        <ul id="on-yazi-kanitlar" hidden></ul>
+      </details>
+      <label for="on-yazi-metin">Ön yazı metni</label>
+      <textarea id="on-yazi-metin" rows="12" maxlength="100000" aria-describedby="on-yazi-sozcuk" placeholder="Metninizi buraya yazın veya yapıştırın."></textarea>
+      <p id="on-yazi-sozcuk" class="status muted" role="status"></p>
+      <div id="on-yazi-inceleme" class="result-box" role="status" hidden></div>
+      <div class="actions">
+        <button type="button" id="on-yazi-kopyala" class="secondary">Kopyala</button>
+        <button type="button" id="on-yazi-indir" class="secondary">.txt indir</button>
+        <button type="button" id="on-yazi-yazdir" class="secondary">Yazdır</button>
+        <button type="button" id="on-yazi-hazir">Ön yazı hazırlandı olarak işaretle</button>
+      </div>
+      <p id="on-yazi-cikti-durum" class="status" role="status"></p>
+    </section>
   </main>
+  <div id="on-yazi-baski" hidden></div>
   <footer class="container"><p>Kapsama oranı, işverenin ATS puanını veya başvuru sonucunu tahmin etmez.</p>
     <p>Staj başvuru tarihleri için <a href="https://oguzhankaygin.github.io/burs-takvimi-mcp/">Burs, Yurt ve Staj Takvimi</a> · <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a> · Sayfa bir kez açıldıktan sonra çevrimdışı da çalışır.</p></footer>
 </body>

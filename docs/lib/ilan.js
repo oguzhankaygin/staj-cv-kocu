@@ -4,7 +4,7 @@ import { jsonYanitAyristir } from './claude.js';
 import { maskele } from './gizlilik.js';
 
 export const ilanSiniri = 100;
-export const durumlar = Object.freeze(['İnceleniyor', 'Başvurulacak', 'Başvuruldu', 'Mülakat', 'Olumsuz', 'Teklif']);
+export const durumlar = Object.freeze(['İnceleniyor', 'Başvurulacak', 'Ön yazı hazırlandı', 'Başvuruldu', 'Mülakat', 'Olumsuz', 'Teklif']);
 const aylar = 'ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık'.split(' ');
 const tarihDeseni = new RegExp(
   `(?<![\\p{L}\\d]|[0-9][./])([0-9]{1,2})(?:([./])([0-9]{1,2})(?:\\2([0-9]{4})|(?![./]\\d))|[ \\t]+(${aylar.join('|')})(?:[ \\t]+([0-9]{4})|(?![ \\t]+\\d)))(?![\\p{L}\\d])`, 'gu'

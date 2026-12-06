@@ -1,3 +1,4 @@
+import { onYaziBaslat } from './on-yazi-arayuz.js';
 import {
   durumlar, ilanCikar, ilanCsv, ilanEkle, ilanIcs, ilanIstemi, ilanSiniri, ilanUyumu, ilanYaniti, kalanGun,
 } from './lib/ilan.js';
@@ -49,6 +50,15 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
     }
   }
 
+  const onYazi = onYaziBaslat({
+    id, oge, cv, claudeAc, indir,
+    ilanBul: kimlik => ilanlar.find(ilan => ilan.id === kimlik),
+    hazirla: kimlik => {
+      satiriGuncelle(kimlik, 'durum', 'Ön yazı hazırlandı');
+      id('takip-durum-' + kimlik).value = 'Ön yazı hazırlandı';
+    },
+  });
+
   function istemiTemizle() {
     istem.value = '';
     id('takip-istem-alani').hidden = true;
@@ -89,7 +99,9 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
       dugmeleriGuncelle();
     });
     const secimHucre = oge('td');
-    secimHucre.append(etiketiEkle(secim, ilan.baslik + ' ilanını seç'), secim);
+    const secimEtiketi = oge('label', undefined, 'takip-secim');
+    secimEtiketi.append(secim, oge('span', ilan.baslik + ' ilanını seç', 'ekran-okuyucu'));
+    secimHucre.append(secimEtiketi);
 
     const adHucre = oge('th', ilan.baslik);
     adHucre.scope = 'row';
@@ -100,7 +112,11 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
       metin.value = ilan.metin;
       formuAc(ilan);
     });
-    adHucre.append(duzenle);
+    const onYaziDugmesi = oge('button', 'Ön yazı', 'secondary');
+    onYaziDugmesi.type = 'button';
+    onYaziDugmesi.setAttribute('aria-label', 'Ön yazı · ' + ilan.baslik);
+    onYaziDugmesi.addEventListener('click', () => onYazi.ac(ilan.id));
+    adHucre.append(duzenle, onYaziDugmesi);
 
     const tarihHucre = oge('td');
     if (!ilan.tarih) tarihHucre.textContent = 'Son tarih yok';
@@ -243,6 +259,7 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
     onay.checked = false;
     ilanlar = [];
     secilenler.clear();
+    onYazi.temizle();
     formuKapat(false);
     istemiTemizle();
     id('takip-yanit').value = '';

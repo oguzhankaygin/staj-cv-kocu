@@ -20,11 +20,21 @@ En fazla 100 ilanı son tarihe veya CV uyumuna göre sıralayın. CV’nizi **İ
 
 Toplu önceliklendirme için ilanları seçip **Seçili ilanları Claude’da aç** düğmesine basın. İstem, maskelenmiş başlıkları, tanınan gereksinim bölümlerini ve CV’yi en fazla 30.000 karaktere sığdırır. Claude’un JSON yanıtını sıralama alanına yapıştırarak öncelikleri, gerekçeleri ve başvuru stratejilerini inceleyin. Geçersiz öğelerin sayısı sonuçta gösterilir.
 
+## Ön yazı
+
+1. **İlan ve CV** bölümüne CV’nizi ekleyin. Takip ettiğiniz ilanın **Ön yazı** düğmesine basın. Kurum ve pozisyon adını kontrol edin, ilanı nereden duyduğunuzu ve staj için uygun olduğunuz tarihleri yazın. Kuruma neden başvurduğunuzu kendi sözlerinizle bir veya iki cümlede anlatın.
+2. Türkçe veya İngilizceyi ve resmî veya samimi-profesyonel tonu seçip **Çevrimdışı taslak oluştur** düğmesine basın. Taslak, CV’de kanıt satırı bulunan en fazla üç eşleşen beceriyi içerir. Kuruma özel neden boşsa metinde bir yer tutucu çıkar.
+3. Taslağı düzenleyin veya kendi ön yazınızı yapıştırın. Sözcük sayacında önerilen 250–400 sözcük aralığını, CV’de karşılığı bulunmayan becerilerin geçtiği cümleleri ve ilanın hangi beceri anahtar kelimelerinin yazıda yer aldığını kontrol edin.
+4. Claude kullanmak isterseniz **Claude’da aç** ile maskeli istemi hazırlayın. İstemi Claude’a gönderip JSON yanıtını **Claude yanıtını içe aktar** alanına yapıştırın. Araç, CV’de bulunamayan alıntılara sahip kanıtları tek tek çıkarıp sayar. Aktarılan ön yazıyı düzenleyebilirsiniz.
+5. Metni kopyalayın, .txt olarak indirin veya yazdırın. **Ön yazı hazırlandı olarak işaretle** düğmesi ilanın takip durumunu günceller. Takip notunu tablodan ekleyebilirsiniz. Ön yazı taslakları açık sayfada ilan bazında tutulur. Sayfa kapanınca taslaklar silinir.
+
+Denetim, yerel sözlükteki beceri adlarının geçişini arar. Bir beceriyi öğrenmek istediğinizi belirten cümleler de işaretlenebilir. Alıntı doğrulaması, alıntının CV’de bulunduğunu kontrol eder. Alıntının Claude’un iddiasını destekleyip desteklemediğini okuyarak değerlendirin.
+
 ## Gizlilik
 
 Sayfa girdi ve yanıtları tarayıcıda işler. **Temizle** CV karşılaştırması alanındaki metinleri ve sonuçları siler. İlanlar, notlar ve CV yalnızca takip bölümündeki saklama kutusunu işaretlediğinizde localStorage’a yazılır. İşareti kaldırmak saklanan kopyayı siler. **Verilerimi sil** takip verilerini ve CV’yi hem sayfadan hem tarayıcı kaydından kaldırır. İşletim sistemi panosuna kopyalanan istemi pano geçmişinizden ayrıca kaldırabilirsiniz.
 
-Tek ilan isteminde maskeleme varsayılan olarak açıktır. Toplu ilan isteminde maskeleme her zaman uygulanır. İlan ve CV’deki yaygın e-posta, telefon, 11 haneli kimlik numarası ve adres satırı biçimlerini `[GİZLİ]` ile değiştirir. Maskeleme adları ve tüm adres biçimlerini yakalayamaz. Paylaşmadan önce hazır istemi okuyun. İstemi Claude’a yapıştırıp gönderirseniz paylaştığınız metin Claude’a aktarılır.
+Tek ilan isteminde maskeleme varsayılan olarak açıktır. Toplu ilan ve ön yazı istemlerinde maskeleme her zaman uygulanır. İlan ve CV’deki yaygın e-posta, telefon, 11 haneli kimlik numarası ve adres satırı biçimlerini `[GİZLİ]` ile değiştirir. Maskeleme adları ve tüm adres biçimlerini yakalayamaz. Paylaşmadan önce hazır istemi okuyun. İstemi Claude’a yapıştırıp gönderirseniz paylaştığınız metin Claude’a aktarılır.
 
 ## Sınırlamalar
 

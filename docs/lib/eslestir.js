@@ -5,7 +5,7 @@ const duraklar = new Set('ve veya ile için bir bu da de olan olarak gibi daha �
 
 function parcalar(metin) {
   return [...metin.normalize('NFC').replaceAll('’', "'").matchAll(/ci\/cd|a\/b|(?:\.net\b|[\p{L}\d])+(?:[.'-][\p{L}\d]+)*(?:\+\+|#)?/giu)]
-    .map(([ham]) => ({ ham, normal: ham.toLowerCase().replace(/\u0307/g, '').replaceAll('ı', 'i').replace(/'.*$/, '') }));
+    .map(([ham]) => ({ ham, normal: ham.toLocaleLowerCase('tr').replace(/\u0307/g, '').replaceAll('ı', 'i').replace(/'.*$/, '') }));
 }
 
 function kok(sozcuk) {
@@ -32,7 +32,7 @@ for (const beceri of beceriler) {
   }
 }
 
-function beceriBul(metin) {
+export function beceriBul(metin) {
   const kelimeler = parcalar(metin);
   const kokler = kelimeler.map(({ normal }) => kok(normal));
   const bulunan = new Set();
@@ -46,17 +46,17 @@ function beceriBul(metin) {
   return bulunan;
 }
 
-const baslik = /^\s*(?:[-*•#]+\s*)?(?:(aranan nitelikler|zorunlu nitelikler|temel nitelikler|gereklilikler|requirements|required qualifications|minimum qualifications|must[- ]have)|(?:tercih edilen nitelikler|tercih sebebi|tercihen|nice[- ]to[- ]have|preferred qualifications|preferred|bonus))(?=\s|[:：–—-]|$)\s*[:：–—-]?\s*/iu;
-const digerBaslik = /^\s*(?:#+\s*)?(?:görevler|sorumluluklar|iş tanımı|yan haklar|biz kimiz|responsibilities|about us|benefits|what we offer)\s*[:：]?\s*$/iu;
+const baslik = /^(?:[-*•#]+[^\S\r\n]*)?(?:(aranan nitelikler|zorunlu nitelikler|temel nitelikler|gereklilikler|requirements|required qualifications|minimum qualifications|must[- ]have)|(?:tercih edilen nitelikler|tercih sebebi|tercihen|nice[- ]to[- ]have|preferred qualifications|preferred|bonus))(?=\s|[:：–—-]|$)\s*[:：–—-]?\s*/iu;
+const digerBaslik = /^(?:#+[^\S\r\n]*)?(?:görevler|sorumluluklar|iş tanımı|yan haklar|biz kimiz|responsibilities|about us|benefits|what we offer)\s*[:：]?\s*$/iu;
 
 export function gereksinimBolumleri(ilan) {
   const gereksinimler = [];
   let bolum = false;
   for (const satir of ilan.split(/\r?\n/)) {
-    const kucuk = satir.toLocaleLowerCase('tr');
+    const kucuk = satir.trimStart().toLocaleLowerCase('tr');
     const giris = kucuk.match(baslik);
     if (giris) {
-      bolum = !satir.slice(giris[0].length) || /[:：–—]/.test(giris[0]);
+      bolum = !satir.trimStart().slice(giris[0].length) || /[:：–—]/.test(giris[0]);
       gereksinimler.push(satir);
     } else if (digerBaslik.test(kucuk) || /^\s*[^:：]{1,60}[:：]\s*$/.test(satir)
       || /^\s*(?:son başvuru|başvuru|konum|location|çalışma şekli|ücret)\s*[:：]/u.test(kucuk)) {
@@ -73,11 +73,12 @@ function ilanBecerileri(ilan) {
   const tercih = new Set();
   let bolum = zorunlu;
   for (const satir of ilan.split(/\r?\n/)) {
+    if (!/[\p{L}\d]/u.test(satir)) continue;
     // JS'in /i bayrağı İ↔i eşlemez; Türkçe küçük harfe çevirip öyle eşle (tr'de uzunluk korunur).
-    const kucuk = satir.toLocaleLowerCase('tr');
+    const kucuk = satir.trimStart().toLocaleLowerCase('tr');
     const giris = kucuk.match(baslik);
     if (giris) {
-      const kalan = satir.slice(giris[0].length);
+      const kalan = satir.trimStart().slice(giris[0].length);
       const hedef = giris[1] ? zorunlu : tercih;
       if (!kalan || /[:：–—]/.test(giris[0])) bolum = hedef;
       for (const ad of beceriBul(kalan)) hedef.add(ad);
@@ -98,7 +99,7 @@ const zayif = /(?<!\p{L})(?:sorumluydum|yardımcı oldum|görev aldım|responsib
 export function cvKontrol(cv) {
   const temiz = cv.trim();
   const kelimeSayisi = temiz ? temiz.split(/\s+/u).length : 0;
-  const maddeler = [...cv.matchAll(/^\s*(?:[-*•–▪]|\d+[.)])[^\S\r\n]+(\S[^\r\n]*)/gm)].map(([, madde]) => madde);
+  const maddeler = [...cv.matchAll(/^[^\S\r\n]*(?:[-*•–▪]|\d+[.)])[^\S\r\n]+(\S[^\r\n]*)/gm)].map(([, madde]) => madde);
   const oran = sayi => maddeler.length ? Math.round(100 * sayi / maddeler.length) : null;
   return {
     ...iletisimBilgisi(cv), kelimeSayisi,
@@ -111,6 +112,10 @@ export function cvKontrol(cv) {
 }
 
 export function eslestir(ilan, cv) {
+  return { ...beceriEslesmesi(ilan, cv), cv: cvKontrol(cv) };
+}
+
+export function beceriEslesmesi(ilan, cv) {
   const { zorunlu, tercih } = ilanBecerileri(ilan);
   const cvBecerileri = beceriBul(cv);
   const istenen = beceriler.filter(({ ad }) => zorunlu.has(ad) || tercih.has(ad))
@@ -121,6 +126,5 @@ export function eslestir(ilan, cv) {
     eksik: istenen.filter(({ ad }) => !cvBecerileri.has(ad)),
     kapsama: istenen.length ? Math.round(100 * eslesen.length / istenen.length) : null,
     toplam: istenen.length,
-    cv: cvKontrol(cv),
   };
 }
