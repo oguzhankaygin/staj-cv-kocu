@@ -129,3 +129,20 @@ textarea, input, select { font-size: max(1rem, 16px); }
   body.on-yazi-yazdir > :not(#on-yazi-baski) { display: none !important; }
   #on-yazi-baski { white-space: pre-wrap; }
 }
+
+#ilan-guvenlik, #guvenlik-sonuc-baslik { scroll-margin-top: 1rem; }
+#guvenlik-sonuc, #guvenlik-yanit-formu, .guvenlik-kontrol-listesi { margin-top: 1rem; }
+.guvenlik-kontrol-listesi { border-top: 1px solid var(--edge); padding-top: 1rem; }
+.risk-rozet {
+  display: inline-block; margin-block: .35rem .65rem; padding: .15rem .5rem;
+  border: 1px solid currentColor; border-radius: .45rem; font-weight: 700;
+  background: var(--tint); color: var(--text);
+}
+.risk-1 { background: #fff1d9; color: #713900; }
+.risk-2 { background: #fce9ec; color: #8f2033; }
+@media (prefers-color-scheme: dark) {
+  .risk-1 { background: #372819; color: #ffd08b; }
+  .risk-2 { background: #401f28; color: #ffc0ca; }
+}
+#ilan-guvenlik h4 { margin: 0 0 .55rem; }
+#ilan-guvenlik mark { background: var(--panel); color: var(--text); text-decoration: underline; }

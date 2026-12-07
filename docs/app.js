@@ -1,3 +1,4 @@
+import { guvenlikBaslat } from './guvenlik-arayuz.js';
 import { takipBaslat } from './takip.js';
 import { eslestir } from './lib/eslestir.js';
 import { promptUret, yanitAyristir } from './lib/claude.js';
@@ -254,7 +255,8 @@ id('yanit-formu').addEventListener('submit', olay => {
   }
 });
 
-takipBaslat({ id, oge, cv, claudeAc });
+const guvenlik = guvenlikBaslat({ id, oge, claudeAc });
+takipBaslat({ id, oge, cv, claudeAc, guvenlik });
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

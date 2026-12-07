@@ -1,3 +1,5 @@
+import { riskRozeti } from './guvenlik-arayuz.js';
+import { guvenlikKontrolu } from './lib/guvenlik.js';
 import { onYaziBaslat } from './on-yazi-arayuz.js';
 import {
   durumlar, ilanCikar, ilanCsv, ilanEkle, ilanIcs, ilanIstemi, ilanSiniri, ilanUyumu, ilanYaniti, kalanGun,
@@ -6,7 +8,7 @@ import {
 const saklamaAnahtari = 'staj-cv-kocu-ilan-takibi';
 const alanSinirlari = { baslik: 160, tarih: 10, konum: 500, sekil: 100, sure: 100, ucret: 100, metin: 30_000, not: 2000 };
 
-export function takipBaslat({ id, oge, cv, claudeAc }) {
+export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
   const metin = id('takip-metin');
   const form = id('takip-ekle');
   const onay = id('takip-onay');
@@ -19,6 +21,7 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
   const secilenler = new Set();
   let ilanlar = [];
   let taslak = null;
+  const riskler = new Map();
 
   try {
     const kayit = JSON.parse(localStorage.getItem(saklamaAnahtari));
@@ -116,7 +119,15 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
     onYaziDugmesi.type = 'button';
     onYaziDugmesi.setAttribute('aria-label', 'Ön yazı · ' + ilan.baslik);
     onYaziDugmesi.addEventListener('click', () => onYazi.ac(ilan.id));
-    adHucre.append(duzenle, onYaziDugmesi);
+    if (!riskler.has(ilan.id)) riskler.set(ilan.id, guvenlikKontrolu(ilan.metin).genel_duzey);
+    const guvenlikDugmesi = oge('button', 'Güvenlik kontrolü', 'secondary');
+    guvenlikDugmesi.type = 'button';
+    guvenlikDugmesi.setAttribute('aria-label', 'Güvenlik kontrolü · ' + ilan.baslik);
+    guvenlikDugmesi.addEventListener('click', () => guvenlik.ac(ilan));
+    const risk = oge('div');
+    risk.append(riskRozeti(oge, riskler.get(ilan.id)));
+    adHucre.append(risk);
+    adHucre.append(guvenlikDugmesi, duzenle, onYaziDugmesi);
 
     const tarihHucre = oge('td');
     if (!ilan.tarih) tarihHucre.textContent = 'Son tarih yok';
@@ -231,6 +242,10 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
       durum.textContent = hata.message;
       return;
     }
+    if (taslak.id) {
+      riskler.delete(taslak.id);
+      guvenlik.takipDegisti(taslak.id);
+    }
     durum.textContent = taslak.id ? 'İlan güncellendi.' : 'İlan takibe eklendi.';
     formuKapat();
     istemiTemizle();
@@ -260,6 +275,8 @@ export function takipBaslat({ id, oge, cv, claudeAc }) {
     ilanlar = [];
     secilenler.clear();
     onYazi.temizle();
+    riskler.clear();
+    guvenlik.takipDegisti();
     formuKapat(false);
     istemiTemizle();
     id('takip-yanit').value = '';

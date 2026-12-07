@@ -20,6 +20,16 @@ En fazla 100 ilanı son tarihe veya CV uyumuna göre sıralayın. CV’nizi **İ
 
 Toplu önceliklendirme için ilanları seçip **Seçili ilanları Claude’da aç** düğmesine basın. İstem, maskelenmiş başlıkları, tanınan gereksinim bölümlerini ve CV’yi en fazla 30.000 karaktere sığdırır. Claude’un JSON yanıtını sıralama alanına yapıştırarak öncelikleri, gerekçeleri ve başvuru stratejilerini inceleyin. Geçersiz öğelerin sayısı sonuçta gösterilir.
 
+## İlan güvenlik kontrolü
+
+1. Bir ilan metnini **İlan güvenlik kontrolü** bölümüne yapıştırıp **Kontrol et** düğmesine basın. Takip ettiğiniz ilanlarda risk rozetini görebilir ve **Güvenlik kontrolü** düğmesiyle ayrıntıları açabilirsiniz.
+2. Kısa ilan alıntılarını ve her işaretin doğrulama adımını inceleyin. Bir yüksek işaret **Yüksek risk**, en az iki orta işaret **Dikkat** sonucunu verir. Diğer durumlarda **Belirgin işaret yok** gösterilir. Doğrulama listesini Markdown olarak kopyalayabilirsiniz.
+3. İsterseniz **Claude’da aç** ile maskeli ilanı ve kural sonucunu içeren istemi hazırlayın. İstemi kontrol edip Claude’a yapıştırın ve dönen JSON’u inceleme alanına ekleyin. Maskeli ilanda bulunamayan alıntılar çıkarılır ve çıkarılan öğe sayısı gösterilir. Claude daha düşük bir düzey bildirirse kural düzeyi korunur.
+
+Kurallar Türkçe ve İngilizcede yaygın işaretleri arar. Alıntılar ve eksik bilgi tahminleri ilan metnine dayanır. **Belirgin işaret yok**, ilanın güvenli olduğu anlamına gelmez. Kurallar işverenin kimliğini veya ilanın doğruluğunu kendiliğinden doğrulamaz. Bağımsız kontrol alanına girilen metin tarayıcı deposuna yazılmaz.
+
+Dolandırıcılık sonrası başvuru bilgileri için [Adalet Bakanlığının mağdur rehberine](https://magdurbilgi.adalet.gov.tr/311/Dolandiricilik) ve [e-Devlet UYAP Vatandaş Portalı’na](https://www.turkiye.gov.tr/uyap-portali-vatandas-girisi) bakabilirsiniz.
+
 ## Ön yazı
 
 1. **İlan ve CV** bölümüne CV’nizi ekleyin. Takip ettiğiniz ilanın **Ön yazı** düğmesine basın. Kurum ve pozisyon adını kontrol edin, ilanı nereden duyduğunuzu ve staj için uygun olduğunuz tarihleri yazın. Kuruma neden başvurduğunuzu kendi sözlerinizle bir veya iki cümlede anlatın.
@@ -34,7 +44,7 @@ Denetim, yerel sözlükteki beceri adlarının geçişini arar. Bir beceriyi ö�
 
 Sayfa girdi ve yanıtları tarayıcıda işler. **Temizle** CV karşılaştırması alanındaki metinleri ve sonuçları siler. İlanlar, notlar ve CV yalnızca takip bölümündeki saklama kutusunu işaretlediğinizde localStorage’a yazılır. İşareti kaldırmak saklanan kopyayı siler. **Verilerimi sil** takip verilerini ve CV’yi hem sayfadan hem tarayıcı kaydından kaldırır. İşletim sistemi panosuna kopyalanan istemi pano geçmişinizden ayrıca kaldırabilirsiniz.
 
-Tek ilan isteminde maskeleme varsayılan olarak açıktır. Toplu ilan ve ön yazı istemlerinde maskeleme her zaman uygulanır. İlan ve CV’deki yaygın e-posta, telefon, 11 haneli kimlik numarası ve adres satırı biçimlerini `[GİZLİ]` ile değiştirir. Maskeleme adları ve tüm adres biçimlerini yakalayamaz. Paylaşmadan önce hazır istemi okuyun. İstemi Claude’a yapıştırıp gönderirseniz paylaştığınız metin Claude’a aktarılır.
+Tek ilan isteminde maskeleme varsayılan olarak açıktır. Toplu ilan, güvenlik kontrolü ve ön yazı istemlerinde maskeleme her zaman uygulanır. İlan ve CV’deki yaygın e-posta, telefon, 11 haneli kimlik numarası ve adres satırı biçimlerini `[GİZLİ]` ile değiştirir. Maskeleme adları ve tüm adres biçimlerini yakalayamaz. Paylaşmadan önce hazır istemi okuyun. İstemi Claude’a yapıştırıp gönderirseniz paylaştığınız metin Claude’a aktarılır.
 
 ## Sınırlamalar
 

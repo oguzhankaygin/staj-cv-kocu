@@ -24,8 +24,8 @@ test('Web uygulaması bildirimi ana ekrana eklenebilir ve ikonları mevcut', asy
   assert.match(sayfa, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
   assert.match(sayfa, /<link rel="apple-touch-icon" href="\.\/ikon-192\.png">/);
   const sw = await readFile(new URL('sw.js', kok), 'utf8');
-  assert.match(sw, /const CACHE = "staj-cv-kocu-v5"/);
-  for (const dosya of ['manifest.webmanifest', 'lib/on-yazi.js', 'on-yazi-arayuz.js', ...new Set(bildirim.icons.map(ikon => ikon.src))]) {
+  assert.match(sw, /const CACHE = "staj-cv-kocu-v6"/);
+  for (const dosya of ['manifest.webmanifest', 'lib/on-yazi.js', 'on-yazi-arayuz.js', 'guvenlik-arayuz.js', 'lib/guvenlik.js', ...new Set(bildirim.icons.map(ikon => ikon.src))]) {
     await readFile(new URL(dosya, kok));
     assert.ok(sw.includes(`./${dosya}`), `${dosya} çevrimdışı önbellekte`);
   }

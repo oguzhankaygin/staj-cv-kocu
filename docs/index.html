@@ -74,7 +74,7 @@
     </section>
     <section class="card" id="ilan-takibi" aria-labelledby="takip-baslik">
       <h2 id="takip-baslik">İlan takibi</h2>
-      <p>Son başvuru tarihlerini ve durumları takip edin. Uyum hesabı için <a href="#cv">CV’nizi bir kez ekleyin</a>.</p>
+      <p>Son başvuru tarihlerini ve durumları takip edin. Kaydetmeden incelemek için <a href="#ilan-guvenlik">ilan güvenlik kontrolünü</a> kullanın. Uyum hesabı için <a href="#cv">CV’nizi bir kez ekleyin</a>.</p>
       <form id="takip-cikar">
         <label for="takip-metin">Takip edilecek ilan metni</label>
         <textarea id="takip-metin" required maxlength="30000" rows="6"></textarea>
@@ -135,6 +135,47 @@
       <p id="takip-yanit-durum" class="status" role="status"></p>
       <div id="takip-sonuc"></div>
     </section>
+    <section class="card" id="ilan-guvenlik" aria-labelledby="guvenlik-baslik">
+      <h2 id="guvenlik-baslik">İlan güvenlik kontrolü</h2>
+      <p>İlanı kaydetmeden yaygın dolandırıcılık işaretlerini kontrol edin.</p>
+      <form id="guvenlik-formu">
+        <label for="guvenlik-metin">İlan metni</label>
+        <textarea id="guvenlik-metin" required maxlength="100000" rows="6"></textarea>
+        <button type="submit">Kontrol et</button>
+      </form>
+      <p id="guvenlik-durum" class="status" role="status"></p>
+      <div id="guvenlik-sonuc" hidden>
+        <h3 id="guvenlik-sonuc-baslik" tabindex="-1">Güvenlik kontrolü sonucu</h3>
+        <p class="muted">“Belirgin işaret yok”, ilanın güvenli olduğu anlamına gelmez.</p>
+        <div id="guvenlik-kural-sonucu"></div>
+        <button type="button" id="guvenlik-claude" class="secondary">Claude’da aç</button>
+        <p id="guvenlik-istem-durum" class="status" role="status"></p>
+        <div id="guvenlik-istem-alani" hidden>
+          <label for="guvenlik-istem">Hazır istem (maskeli)</label>
+          <textarea id="guvenlik-istem" readonly rows="6" spellcheck="false"></textarea>
+          <p>Maskelenmiş istemi inceleyin, ardından Claude’a yapıştırın.</p>
+          <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude’u yeni sekmede aç</a>
+          <form id="guvenlik-yanit-formu">
+            <label for="guvenlik-yanit">Claude’un JSON yanıtı</label>
+            <textarea id="guvenlik-yanit" required maxlength="100000" rows="5" spellcheck="false"></textarea>
+            <button type="submit" class="secondary">Yanıtı incele</button>
+          </form>
+          <p id="guvenlik-yanit-durum" class="status" role="status"></p>
+          <div id="guvenlik-claude-sonucu"></div>
+        </div>
+      </div>
+      <div class="guvenlik-kontrol-listesi">
+        <h3>Doğrulama kontrol listesi</h3>
+        <div id="guvenlik-liste"></div>
+        <button type="button" id="guvenlik-kopyala" class="secondary">Listeyi Markdown olarak kopyala</button>
+        <p id="guvenlik-kopyala-durum" class="status" role="status"></p>
+        <div id="guvenlik-markdown-alani" hidden>
+          <label for="guvenlik-markdown">Markdown kontrol listesi</label>
+          <textarea id="guvenlik-markdown" readonly rows="6"></textarea>
+        </div>
+      </div>
+    </section>
+
     <section class="card" id="on-yazi" aria-labelledby="on-yazi-baslik" hidden>
       <h2 id="on-yazi-baslik" tabindex="-1">Ön yazı</h2>
       <p id="on-yazi-ilan" class="muted"></p>
