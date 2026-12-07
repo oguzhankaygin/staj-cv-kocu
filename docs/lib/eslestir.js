@@ -5,7 +5,19 @@ const duraklar = new Set('ve veya ile için bir bu da de olan olarak gibi daha �
 
 function parcalar(metin) {
   return [...metin.normalize('NFC').replaceAll('’', "'").matchAll(/ci\/cd|a\/b|(?:\.net\b|[\p{L}\d])+(?:[.'-][\p{L}\d]+)*(?:\+\+|#)?/giu)]
-    .map(([ham]) => ({ ham, normal: ham.toLocaleLowerCase('tr').replace(/\u0307/g, '').replaceAll('ı', 'i').replace(/'.*$/, '') }));
+    .map(([ham]) => ({ ham, normal: normalSozcuk(ham) }));
+}
+
+// İlanlar aynı sözcükleri tekrar tekrar içerir; yerel ayarlı küçültme pahalı olduğu için sonuçları önbelleğe al.
+const normalOnbellek = new Map();
+function normalSozcuk(ham) {
+  let normal = normalOnbellek.get(ham);
+  if (normal === undefined) {
+    normal = ham.toLocaleLowerCase('tr').replace(/\u0307/g, '').replaceAll('ı', 'i').replace(/'.*$/, '');
+    if (normalOnbellek.size >= 5000) normalOnbellek.clear();
+    normalOnbellek.set(ham, normal);
+  }
+  return normal;
 }
 
 function kok(sozcuk) {
