@@ -10,7 +10,7 @@ Telefonda tarayıcı menüsündeki **Ana ekrana ekle** (iPhone’da Paylaş → 
 
 1. **Çevrimdışı eşleştirme.** İlanı ve CV’yi düz metin olarak yapıştırıp **CV’yi karşılaştır** düğmesine basın. Araç, becerileri ve CV biçimini tarayıcınızda inceler. Kurgusal bir yazılım stajıyla denemek için **Örnek yükle** düğmesini kullanın.
 2. **Claude’da aç.** Araç, Türkçe istemi panoya kopyalar ve Claude’u yeni sekmede açar. Otomatik kopyalama kullanılamazsa hazır istemi elle kopyalayın. İstemi kendi Claude hesabınızdaki yeni sohbete yapıştırıp gönderin.
-3. **Claude’un yanıtını yapıştır.** JSON yanıtının tamamını yapıştırıp **Yanıtı incele** düğmesine basın. Eksik becerileri, CV madde önerilerini, mülakat sorularını ve ön yazı açılışını sekmelerde inceleyin. Mülakat bölümünde sorulara kendi yanıtlarınızı yazıp STAR kontrol listesini kullanabilirsiniz.
+3. **Claude’un yanıtını yapıştır.** JSON yanıtının tamamını yapıştırıp **Yanıtı incele** düğmesine basın. Eksik becerileri, CV madde önerilerini, mülakat sorularını ve ön yazı açılışını sekmelerde inceleyin. İlana özel çevrimdışı soru seti ve STAR denetimi için eşleştirme sonucundaki **Mülakata hazırlan** düğmesini kullanın.
 
 ## İlan takibi
 
@@ -40,11 +40,20 @@ Dolandırıcılık sonrası başvuru bilgileri için [Adalet Bakanlığının ma
 
 Denetim, yerel sözlükteki beceri adlarının geçişini arar. Bir beceriyi öğrenmek istediğinizi belirten cümleler de işaretlenebilir. Alıntı doğrulaması, alıntının CV’de bulunduğunu kontrol eder. Alıntının Claude’un iddiasını destekleyip desteklemediğini okuyarak değerlendirin.
 
+## Mülakat hazırlığı
+
+1. CV karşılaştırmasından sonra **Mülakata hazırlan** düğmesine basın. İlan takibinde de durumunu **Mülakat** yaptığınız ilanda aynı düğmeyi kullanabilirsiniz.
+2. Türkçe veya İngilizceyi seçin. İlan ve CV’den çıkarılan kısa kanıtlarla birlikte 10 soru sunulur. Teknik, davranışsal ve motivasyon sorularının yanında, CV’deki proje veya deneyimi açan sorular ve eksik beceriyi dürüstçe ele alma önerileri yer alır. Veri azsa set genel sorularla tamamlanır.
+3. Cevap taslağınızı yazıp **Denetle** düğmesine basın. Kontrol listesi Durum, Görev, Eylem ve Sonuç izlerini, ölçülebilir sonucu, kişisel katkıyı, klişeleri ve yaklaşık konuşma süresini inceler. Önerilen süre 1–2,5 dakikadır. Cevaplar ilan ve dil bazında bu tarayıcıda kaydedilir. Çalışma kâğıdını Markdown olarak indirebilir veya yazdırabilirsiniz.
+4. Daha ayrıntılı geri bildirim için **Claude’da prova et** veya **İstemi kopyala** ile hazırlanan istemi kendi Claude hesabınızda yeni bir sohbete yapıştırın. İlk JSON yanıtını karta aktararak her taslak için STAR geri bildirimini ve ilk prova sorusunu görün. Sözlü provayı aynı Claude sohbetinde her seferinde bir soruya cevap vererek sürdürün.
+
+Soru üretimi ve yerel denetim çevrimdışı çalışır. Sözlük ve ifade kalıpları her deneyimi ya da farklı anlatım biçimini yakalayamayabilir. STAR puanı, cevap kalitesi veya işveren değerlendirmesi yerine gözden geçirilecek ipuçlarını gösterir. Claude akışı internet ve öğrencinin kendi hesabını kullanır.
+
 ## Gizlilik
 
-Sayfa girdi ve yanıtları tarayıcıda işler. **Temizle** CV karşılaştırması alanındaki metinleri ve sonuçları siler. İlanlar, notlar ve CV yalnızca takip bölümündeki saklama kutusunu işaretlediğinizde localStorage’a yazılır. İşareti kaldırmak saklanan kopyayı siler. **Verilerimi sil** takip verilerini ve CV’yi hem sayfadan hem tarayıcı kaydından kaldırır. İşletim sistemi panosuna kopyalanan istemi pano geçmişinizden ayrıca kaldırabilirsiniz.
+Sayfa girdi ve yanıtları tarayıcıda işler. **Temizle** CV karşılaştırması alanındaki metinleri ve sonuçları siler. İlanlar, notlar ve CV yalnızca takip bölümündeki saklama kutusunu işaretlediğinizde localStorage’a yazılır. İşareti kaldırmak saklanan kopyayı siler. Mülakat cevapları, takipteki saklama kutusundan bağımsız olarak tarayıcıya yazılır. **Verilerimi sil** takip verilerini, CV’yi ve mülakat cevaplarını hem sayfadan hem tarayıcı kaydından kaldırır. İşletim sistemi panosuna kopyalanan istemi pano geçmişinizden ayrıca kaldırabilirsiniz.
 
-Tek ilan isteminde maskeleme varsayılan olarak açıktır. Toplu ilan, güvenlik kontrolü ve ön yazı istemlerinde maskeleme her zaman uygulanır. İlan ve CV’deki yaygın e-posta, telefon, 11 haneli kimlik numarası ve adres satırı biçimlerini `[GİZLİ]` ile değiştirir. Maskeleme adları ve tüm adres biçimlerini yakalayamaz. Paylaşmadan önce hazır istemi okuyun. İstemi Claude’a yapıştırıp gönderirseniz paylaştığınız metin Claude’a aktarılır.
+Tek ilan ve mülakat istemlerinde maskeleme varsayılan olarak açıktır. Mülakat istemi cevap taslaklarını da maskeler. Toplu ilan, güvenlik kontrolü ve ön yazı istemlerinde maskeleme her zaman uygulanır. İlan ve CV’deki yaygın e-posta, telefon, 11 haneli kimlik numarası ve adres satırı biçimlerini `[GİZLİ]` ile değiştirir. Maskeleme adları ve tüm adres biçimlerini yakalayamaz. Paylaşmadan önce hazır istemi okuyun. İstemi Claude’a yapıştırıp gönderirseniz paylaştığınız metin Claude’a aktarılır.
 
 ## Sınırlamalar
 

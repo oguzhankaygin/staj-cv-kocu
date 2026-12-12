@@ -42,6 +42,44 @@
     <section class="card" id="analiz" aria-labelledby="analiz-baslik" hidden>
       <h2 id="analiz-baslik" tabindex="-1">Eşleştirme sonucu</h2>
       <div id="eslesme"></div>
+      <button type="button" id="analiz-mulakat" class="secondary">Mülakata hazırlan</button>
+    </section>
+    <section class="card" id="mulakat" aria-labelledby="mulakat-baslik" hidden>
+      <h2 id="mulakat-baslik" tabindex="-1">Mülakat hazırlığı</h2>
+      <p id="mulakat-ilan" class="muted"></p>
+      <p>Yanıtınızı STAR yöntemiyle taslak hâline getirin. Durumu, görevinizi, eyleminizi ve sonucu anlatın.</p>
+      <label for="mulakat-dil">Soru dili</label>
+      <select id="mulakat-dil">
+        <option value="tr">Türkçe</option>
+        <option value="en">İngilizce</option>
+      </select>
+      <p class="muted">Yanıt taslakları bu tarayıcıda saklanır. İlan takibindeki “Verilerimi sil” düğmesiyle silebilirsiniz.</p>
+      <p id="mulakat-kayit-durum" class="status" role="status"></p>
+      <p id="mulakat-ilerleme" class="status" role="status"></p>
+      <ol id="mulakat-sorular"></ol>
+      <div class="actions">
+        <button type="button" id="mulakat-claude">Claude’da prova et</button>
+        <button type="button" id="mulakat-kopyala" class="secondary">İstemi kopyala</button>
+        <button type="button" id="mulakat-indir" class="secondary">.md indir</button>
+        <button type="button" id="mulakat-yazdir" class="secondary">Yazdır</button>
+      </div>
+      <label class="check"><input id="mulakat-maske" type="checkbox" checked> Claude isteminde iletişim ve kimlik bilgilerini maskele</label>
+      <p id="mulakat-istem-durum" class="status" role="status"></p>
+      <div id="mulakat-istem-alani" hidden>
+        <label for="mulakat-istem">Claude’da yeni sohbete yapıştırılacak istem</label>
+        <textarea id="mulakat-istem" readonly rows="6" spellcheck="false"></textarea>
+        <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude’u yeni sekmede aç</a>
+      </div>
+      <details>
+        <summary>Claude geri bildirimini içe aktar</summary>
+        <form id="mulakat-yanit-formu">
+          <label for="mulakat-yanit">Claude’un ilk JSON yanıtı</label>
+          <textarea id="mulakat-yanit" required maxlength="100000" rows="5" spellcheck="false"></textarea>
+          <button type="submit" class="secondary">Yanıtı göster</button>
+        </form>
+        <p id="mulakat-yanit-durum" class="status" role="status"></p>
+        <div id="mulakat-yanit-sonuc"></div>
+      </details>
     </section>
     <section class="card" aria-labelledby="claude-baslik">
       <h2 id="claude-baslik">Claude ile geri bildirim</h2>
@@ -227,6 +265,7 @@
     </section>
   </main>
   <div id="on-yazi-baski" hidden></div>
+  <div id="mulakat-baski" hidden></div>
   <footer class="container"><p>Kapsama oranı, işverenin ATS puanını veya başvuru sonucunu tahmin etmez.</p>
     <p>Staj başvuru tarihleri için <a href="https://oguzhankaygin.github.io/burs-takvimi-mcp/">Burs, Yurt ve Staj Takvimi</a> · <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a> · Sayfa bir kez açıldıktan sonra çevrimdışı da çalışır.</p></footer>
 </body>

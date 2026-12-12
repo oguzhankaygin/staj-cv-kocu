@@ -5,7 +5,7 @@ const duraklar = new Set('ve veya ile için bir bu da de olan olarak gibi daha �
 
 function parcalar(metin) {
   return [...metin.normalize('NFC').replaceAll('’', "'").matchAll(/ci\/cd|a\/b|(?:\.net\b|[\p{L}\d])+(?:[.'-][\p{L}\d]+)*(?:\+\+|#)?/giu)]
-    .map(([ham]) => ({ ham, normal: normalSozcuk(ham) }));
+    .map(({ 0: ham, index }) => ({ ham, index, normal: normalSozcuk(ham) }));
 }
 
 // İlanlar aynı sözcükleri tekrar tekrar içerir; yerel ayarlı küçültme pahalı olduğu için sonuçları önbelleğe al.
@@ -44,15 +44,23 @@ for (const beceri of beceriler) {
   }
 }
 
-export function beceriBul(metin) {
+export function beceriBul(metin, kanitlar) {
+  if (kanitlar) metin = metin.normalize('NFC');
   const kelimeler = parcalar(metin);
   const kokler = kelimeler.map(({ normal }) => kok(normal));
   const bulunan = new Set();
   for (const [i, ilkKok] of kokler.entries()) {
     for (const { beceri, kokler: aranan, tamYazim } of sozluk.get(ilkKok) ?? []) {
-      if (bulunan.has(beceri.ad)) continue;
+      if (!kanitlar && bulunan.has(beceri.ad)) continue;
       if (tamYazim ? kelimeler[i].ham.replace(/'.*$/, '') === beceri.ad
-        : aranan.every((ad, j) => kokler[i + j] === ad)) bulunan.add(beceri.ad);
+        : aranan.every((ad, j) => kokler[i + j] === ad)) {
+        bulunan.add(beceri.ad);
+        if (kanitlar) {
+          const son = kelimeler[i + aranan.length - 1];
+          const kanit = metin.slice(kelimeler[i].index, son.index + son.ham.length);
+          if (!kanitlar.has(beceri.ad) || kanit.length < kanitlar.get(beceri.ad).length) kanitlar.set(beceri.ad, kanit);
+        }
+      }
     }
   }
   return bulunan;
@@ -65,6 +73,7 @@ export function gereksinimBolumleri(ilan) {
   const gereksinimler = [];
   let bolum = false;
   for (const satir of ilan.split(/\r?\n/)) {
+    if (!/\p{L}/u.test(satir)) continue;
     const kucuk = satir.trimStart().toLocaleLowerCase('tr');
     const giris = kucuk.match(baslik);
     if (giris) {

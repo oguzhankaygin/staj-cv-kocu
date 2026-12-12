@@ -146,3 +146,21 @@ textarea, input, select { font-size: max(1rem, 16px); }
 }
 #ilan-guvenlik h4 { margin: 0 0 .55rem; }
 #ilan-guvenlik mark { background: var(--panel); color: var(--text); text-decoration: underline; }
+
+#analiz-mulakat, #mulakat details, #mulakat .check, #mulakat-yanit-formu { margin-top: 1rem; }
+#mulakat-dil {
+  max-width: 100%; min-height: 44px; margin-top: .35rem; padding: .5rem;
+  background: var(--bg); color: var(--text); border: 1px solid var(--edge);
+  border-radius: .45rem; font-family: inherit;
+}
+#mulakat-sorular > li { padding-block: .9rem; border-top: 1px solid var(--edge); }
+.mulakat-tur { color: var(--accent); font-weight: 650; margin: 0 0 .35rem; }
+#mulakat summary { cursor: pointer; color: var(--accent); font-weight: 650; padding-block: .25rem; }
+#mulakat-yanit-sonuc section { margin-block: 1rem; }
+@media print {
+  body.mulakat-yazdir { background: white; color: black; }
+  body.mulakat-yazdir > :not(#mulakat-baski) { display: none !important; }
+  #mulakat-baski h2, #mulakat-baski h3 { break-after: avoid; }
+  #mulakat-baski section { margin-block: 1.25rem; }
+  .mulakat-baski-cevap { white-space: pre-wrap; }
+}

@@ -1,4 +1,5 @@
 import { guvenlikBaslat } from './guvenlik-arayuz.js';
+import { mulakatBaslat } from './mulakat-arayuz.js';
 import { takipBaslat } from './takip.js';
 import { eslestir } from './lib/eslestir.js';
 import { promptUret, yanitAyristir } from './lib/claude.js';
@@ -105,13 +106,13 @@ id('temizle').addEventListener('click', () => {
   id('girdi-durum').textContent = 'Sayfadaki metinler ve sonuçlar temizlendi.';
 });
 
-async function claudeAc(hazirIstem, istem, alan, durum) {
+async function claudeAc(hazirIstem, istem, alan, durum, claudeSekmesi = true) {
   istem.value = hazirIstem;
   alan.hidden = false;
   let kopyalandi = false;
   // Her iki işlemi de tıklama sırasında başlat, açılır pencere izni beklerken sona ermesin.
   const kopyala = (async () => navigator.clipboard?.writeText(hazirIstem))();
-  window.open('https://claude.ai/new', '_blank', 'noopener,noreferrer');
+  if (claudeSekmesi) window.open('https://claude.ai/new', '_blank', 'noopener,noreferrer');
   try {
     await kopyala;
     kopyalandi = Boolean(navigator.clipboard);
@@ -255,8 +256,21 @@ id('yanit-formu').addEventListener('submit', olay => {
   }
 });
 
+function indir(icerik, tur, ad) {
+  const adres = URL.createObjectURL(new Blob([icerik], { type: tur }));
+  const baglanti = oge('a');
+  baglanti.href = adres;
+  baglanti.download = ad;
+  baglanti.click();
+  setTimeout(() => URL.revokeObjectURL(adres), 1000);
+}
+
 const guvenlik = guvenlikBaslat({ id, oge, claudeAc });
-takipBaslat({ id, oge, cv, claudeAc, guvenlik });
+const mulakat = mulakatBaslat({ id, oge, claudeAc, indir });
+id('analiz-mulakat').addEventListener('click', () => mulakat.ac({ metin: ilan.value }, cv.value));
+for (const alan of [ilan, cv]) alan.addEventListener('input', () => mulakat.kapat());
+for (const dugme of ['ornek', 'temizle']) id(dugme).addEventListener('click', () => mulakat.kapat());
+takipBaslat({ id, oge, cv, claudeAc, guvenlik, mulakat, indir });
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

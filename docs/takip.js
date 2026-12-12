@@ -8,7 +8,7 @@ import {
 const saklamaAnahtari = 'staj-cv-kocu-ilan-takibi';
 const alanSinirlari = { baslik: 160, tarih: 10, konum: 500, sekil: 100, sure: 100, ucret: 100, metin: 30_000, not: 2000 };
 
-export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
+export function takipBaslat({ id, oge, cv, claudeAc, guvenlik, mulakat, indir }) {
   const metin = id('takip-metin');
   const form = id('takip-ekle');
   const onay = id('takip-onay');
@@ -127,7 +127,13 @@ export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
     const risk = oge('div');
     risk.append(riskRozeti(oge, riskler.get(ilan.id)));
     adHucre.append(risk);
-    adHucre.append(guvenlikDugmesi, duzenle, onYaziDugmesi);
+    const mulakatDugmesi = oge('button', 'Mülakata hazırlan', 'secondary');
+    mulakatDugmesi.type = 'button';
+    mulakatDugmesi.id = 'takip-mulakat-' + ilan.id;
+    mulakatDugmesi.hidden = ilan.durum !== 'Mülakat';
+    mulakatDugmesi.setAttribute('aria-label', 'Mülakata hazırlan · ' + ilan.baslik);
+    mulakatDugmesi.addEventListener('click', () => mulakat.ac(ilan, cv.value));
+    adHucre.append(guvenlikDugmesi, duzenle, onYaziDugmesi, mulakatDugmesi);
 
     const tarihHucre = oge('td');
     if (!ilan.tarih) tarihHucre.textContent = 'Son tarih yok';
@@ -171,6 +177,9 @@ export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
   function satiriGuncelle(kimlik, alan, deger) {
     const ilan = ilanlar.find(kayit => kayit.id === kimlik);
     ilan[alan] = deger;
+    if (alan === 'durum') {
+      id('takip-mulakat-' + kimlik).hidden = deger !== 'Mülakat';
+    }
     if (onay.checked) sakla();
   }
 
@@ -245,6 +254,7 @@ export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
     if (taslak.id) {
       riskler.delete(taslak.id);
       guvenlik.takipDegisti(taslak.id);
+      mulakat.kapat(taslak.id);
     }
     durum.textContent = taslak.id ? 'İlan güncellendi.' : 'İlan takibe eklendi.';
     formuKapat();
@@ -270,11 +280,12 @@ export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
   for (const dugme of ['ornek', 'temizle']) id(dugme).addEventListener('click', cvDegisti);
 
   id('takip-sil').addEventListener('click', () => {
-    if (!window.confirm('Takip edilen tüm ilanlar, notlar ve sayfadaki CV silinsin mi?')) return;
+    if (!window.confirm('Takip edilen ilanlar, notlar, CV ve mülakat cevapları silinsin mi?')) return;
     onay.checked = false;
     ilanlar = [];
     secilenler.clear();
     onYazi.temizle();
+    const mulakatSilindi = mulakat.temizle();
     riskler.clear();
     guvenlik.takipDegisti();
     formuKapat(false);
@@ -286,17 +297,10 @@ export function takipBaslat({ id, oge, cv, claudeAc, guvenlik }) {
     cv.value = '';
     cv.dispatchEvent(new Event('input'));
     tabloyuGoster();
-    if (sakla()) saklamaDurum.textContent = 'İlanlar, notlar ve CV silindi.';
+    if (sakla()) saklamaDurum.textContent = mulakatSilindi
+      ? 'İlanlar, notlar, CV ve mülakat cevapları silindi.'
+      : 'Takip kaydı silindi. Tarayıcıdaki mülakat kaydı silinemedi.';
   });
-
-  function indir(icerik, tur, ad) {
-    const adres = URL.createObjectURL(new Blob([icerik], { type: tur }));
-    const baglanti = oge('a');
-    baglanti.href = adres;
-    baglanti.download = ad;
-    baglanti.click();
-    setTimeout(() => URL.revokeObjectURL(adres), 1000);
-  }
 
   id('takip-sirala').addEventListener('change', tabloyuGoster);
   id('takip-csv').addEventListener('click', () => indir(ilanCsv(guncelListe()), 'text/csv;charset=utf-8', 'ilanlar.csv'));
